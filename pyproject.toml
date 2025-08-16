@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windows-screenshot-mcp"
+version = "0.1.0"
+description = "Windows screenshot service for MCP with window enumeration and screenshot capabilities"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "mrowdy", email = "mrowdy@users.noreply.github.com"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.5.0",
+    "typing-extensions>=4.8.0",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mrowdy/windows-screenshot-mcp"
+Repository = "https://github.com/mrowdy/windows-screenshot-mcp"
+
+[project.scripts]
+windows-screenshot-mcp = "mcp_windows_vision.cli:main"
+
+[tool.setuptools]
+packages = ["mcp_windows_vision"]
+package-dir = {"" = "src_py"}
+
+[tool.setuptools.package-data]
+mcp_windows_vision = ["_vendor/helper/*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "YTT", "ANN", "BLE", "B", "A", "COM", "C4", "DTZ", "T10", "EM", "EXE", "FA", "ISC", "ICN", "G", "INP", "PIE", "T20", "PYI", "PT", "Q", "RSE", "RET", "SLF", "SLOT", "SIM", "TID", "TCH", "INT", "ARG", "PTH", "TD", "FIX", "ERA", "PD", "PGH", "PL", "TRY", "FLY", "NPY", "PERF", "FURB", "LOG", "RUF"]
+ignore = ["COM812", "ISC001"]
+
+[tool.ruff.lint.per-file-ignores]
+"src_py/mcp_windows_vision/cli.py" = ["T201", "PLC0415", "BLE001"]  # Allow print statements, local imports, broad exceptions in CLI
+"tests/**/*.py" = ["PLR2004", "S101", "PLC0415", "BLE001", "PT011", "PT017", "ANN201", "SLF001", "B017", "ANN202", "B007"]  # Allow test-specific patterns
+"src_py/mcp_windows_vision/helper_client.py" = ["G004", "BLE001", "B904", "TRY301", "PYI036", "ANN401", "TRY401", "TRY300"]  # Allow logging patterns and error handling
+"src_py/mcp_windows_vision/server.py" = ["G004", "BLE001", "B904", "TRY301", "TRY401", "PERF401", "ARG002"]  # Allow logging patterns and error handling
+"src_py/mcp_windows_vision/config.py" = ["PLC0415"]  # Allow conditional imports
+"src_py/mcp_windows_vision/errors.py" = ["PLR0911"]  # Allow complex error mapping function
+"src_py/mcp_windows_vision/models.py" = ["PLC0415", "BLE001", "B904", "PYI063", "ANN001"]  # Allow model-specific patterns
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+markers = [
+    "windows: marks tests as Windows-only (deselect with '-m \"not windows\"')",
+]
